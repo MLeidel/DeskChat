@@ -478,7 +478,7 @@ class Application(Frame):
     #         messagebox.showerror("Prompt File", f"{prmt} not found.")
 
 
-    '''         API FUNCTIONS START HERE
+    '''         API FUNCTIONS START HERE  (ascii art "miniwi")
         ▄▖▄▖▄▖
         ▌ ▙▌▐
         ▙▌▌ ▐
@@ -515,7 +515,10 @@ class Application(Frame):
 
 
     '''
-            OpenRouter Amazon Ergo
+        ▄▖
+        ▙▖  ▛▘  ▛▌  ▛▌
+        ▙▖  ▌   ▙▌  ▙▌
+                ▄▌
     '''
     def api_amazon_ergo(self):
         '''  '''
