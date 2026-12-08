@@ -513,6 +513,34 @@ class Application(Frame):
 
         return ai_text
 
+
+    '''
+            OpenRouter Amazon Ergo
+    '''
+    def api_amazon_ergo(self):
+        '''  '''
+        client = OpenAI(
+            base_url="https://openrouter.ai/api/v1",
+            api_key=os.environ.get("OPRKEY"),
+        )
+
+        if self.vw.get() == 1:
+            messagebox.showwarning("Web Search","Web Search is not available with this API")
+            self.query.delete("1.0", END)
+            self.display_intro()
+            return ""
+
+        response = client.chat.completions.create(
+            model=self.MyModel, # amazon/ergo-1.0
+            messages=self.conversation,
+            # max_tokens=16384,
+            extra_body={"reasoning": {"effort": "medium"}},
+        )
+        content = response.choices[0].message.content.strip()
+        ai_text = content
+        return ai_text
+
+
     '''
         ▄▖▜      ▌    ▖▖  ▘▌
         ▌ ▐ ▀▌▌▌▛▌█▌  ▙▌▀▌▌▙▘▌▌
@@ -879,6 +907,8 @@ class Application(Frame):
             ai_text = self.api_groq()
         elif self.MyModel.startswith("deepseek"):
             ai_text = self.api_deepseek()
+        elif self.MyModel.startswith("amazon"):
+            ai_text = self.api_amazon_ergo()
         else:
             ai_text = ""
 
