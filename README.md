@@ -4,7 +4,6 @@
 >#### Converse with cloud and local based LLMs 
 >##### Openai Google anthropic Ollama Groq Deepseek  
 
--  Temporary local Chat Mode
 -  Supports a variety of OpenAI models and web-search
 -  Supports web-search for some models
 -  Convert responses to HTML or VOICE
@@ -18,7 +17,7 @@
 -  Conversations Manager
 -  Prompts Manager
 -  Options Manager
-
+-  Local Chat Mode
 
 _requires modules_  
 
@@ -67,6 +66,7 @@ Here are the vendors, websites, and key labels to use in your environment:
 | Ollama | https://ollama.com/settings | **OMAKEY** |
 | groq | https://console.groq.com/keys | **GRQKEY** |
 | Deepseek | https://platform.deepseek.com | **DSKKEY** |
+| Amazon | https:openrouter.com | **OPRKEY** |
 
 Windows and Linux have their own ways to set these variables.
 
@@ -110,6 +110,7 @@ Each play-back is saved in a separate file in the application directory.
         gpt-4o-mini
         gpt-5
         gpt-5.4
+        amazon/ergo-1.0
         qwen3-coder:480b-cloud
         qwen3.5:397b-cloud
         deepseek-chat
@@ -118,6 +119,8 @@ Each play-back is saved in a separate file in the application directory.
 **Note:**  
     for **local** models obtained from Ollama append the model name with `-local`  
     for **cloud** models obtained from Ollama append the model name with `-cloud`  
+
+This is not a static list. You construct this list however you want.
 
 ---
 
@@ -212,6 +215,8 @@ to either continue or start a new conversation. So closing the app does
 not terminate a conversation. To start a new conversatioin while
 the app is running use the **'New'** button. Multiple conversations are not
 preserved anywhere, but will remain in the log until it is purged.
+To save a conversation use the *Conversations Manager* (before you start a New
+conversation), see below.
 
 ## Hot Keys
 
@@ -221,6 +226,7 @@ preserved anywhere, but will remain in the log until it is purged.
 |__Ctrl-Q__| Close Program No Prompt|
 |__Ctrl-Shift-D__| Delete Log File|
 |__Ctrl-Shift-S__| Speak the Currrent Text|
+|__Ctrl-L__| Edit Log File|
 |__Ctrl-G__| Submit Query (Button)|
 |__Ctrl-Enter__ | Submit Query (Button)|
 |__Ctrl-F__| Find text |
@@ -235,6 +241,8 @@ Use "Command" key instead of Ctrl key for MacOS
 
 
 The `convhist` directory is where conversations manager stores the conversation json files.
+
+---
 
 The _Conversations Manager_ can save, create, update, delete and edit conversations. 
 Access Alt-P or with the Right-Click menu.
